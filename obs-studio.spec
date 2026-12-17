@@ -27,7 +27,7 @@
 Summary:	Free and open source software for video recording and live streaming
 Name:		obs-studio
 Version:	33.0.3
-Release:	%{?beta:0.%{beta}.}2
+Release:	%{?beta:0.%{beta}.}3
 License:	GPLv2+
 Group:		Video
 Url:		https://obsproject.com
@@ -130,9 +130,9 @@ BuildRequires:	mbedtls-devel
 BuildRequires:	sndio-devel
 BuildRequires:  uthash-devel
 %if %{with cef}
-# 151.0.7922.137+ is the Helium CEF that links system libav* (no libffmpeg.so).
-# Older cef still ships a private libffmpeg.so that clashes with OBS.
-BuildRequires:	cef-devel >= 151.0.7922.137
+# 151.0.7922.137+ links system libav* (no private libffmpeg.so).
+# 159.0.8154.58 is Helium 0.23.1. Do not satisfy this against cef 158.
+BuildRequires:	cef-devel >= 159.0.8154.58
 %endif
 
 # Build dependencies from restricted repo. If needed OSB-Studio can be moved to main repo and below deps disabled
@@ -221,8 +221,8 @@ Summary:	Web browser plugin for OBS Studio
 Group:		Video
 Requires:	%{name} = %{EVRD}
 # libcef + Resources/locales live in the system cef package.
-# 151.0.7922.137+ links system FFmpeg; older cef still has libffmpeg.so.
-Requires:	cef >= 151.0.7922.137
+# 159.0.8154.58 is Helium 0.23.1. Do not satisfy this against cef 158.
+Requires:	cef >= 159.0.8154.58
 
 %description plugin-browser
 Web browser (CEF) source and dock panels for OBS Studio.
